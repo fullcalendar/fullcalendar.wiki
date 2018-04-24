@@ -48,7 +48,7 @@ Where in FullCalendar's API do dates and timezones matter?
 
 ## The 'local' and 'UTC' timezones
 
-When the timezone is set to 'local', then ALL the dates within the API will be expressed in local time. So, to address the above parts of the API that matter:
+When the timezone is set to `'local'`, then ALL the dates within the API will be expressed in local time. So, to address the above parts of the API that matter:
 
 1. If the user is in month view, and clicks the rectangle for Sept 1st 2018, and their local computer is in United States Eastern Daylight Time (GMT-4), then the `dayClick` callback will report a Date whose `toString()` value will be `"Sat Sep 01 2018 00:00:00 GMT-0400 (EDT)"`.
 2. For received event data:
@@ -57,7 +57,7 @@ When the timezone is set to 'local', then ALL the dates within the API will be e
 3. When an event's dates are mutated, the client can easily compute the timezone offset of the new dates because the client always understands every date in local time.
 
 
-When the timezone is set to `UTC`, then ALL the dates within the API will be expressed in UTC! If this is the case, all the native Date methods that deal with *local* time such as `toString`, `getDate`, and `getHours` will be useless! Instead, the UTC-versions of these Dates will be important such as `toUTCString`, `getUTCDate`, and `getUTCHours`.
+When the timezone is set to `'UTC'`, then ALL the dates within the API will be expressed in UTC! If this is the case, all the native Date methods that deal with *local* time such as `toString`, `getDate`, and `getHours` will be useless! Instead, the UTC-versions of these Dates will be important such as `toUTCString`, `getUTCDate`, and `getUTCHours`.
 
 Here's how dates throughout the API will behave when the timezone is UTC:
 
