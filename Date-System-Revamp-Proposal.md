@@ -1,6 +1,3 @@
-
-# Date System Revamp
-
 Goals:
 
 - Dates exposed by a calendar should all be zoned similarly so that date-math is convenient ([#2981](https://github.com/fullcalendar/fullcalendar/issues/2981))
