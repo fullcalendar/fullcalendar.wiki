@@ -14,7 +14,7 @@ Constraints:
 
 Nice-to-haves:
 
-- Remove reliance on MomentJS (#3937)
+- Remove reliance on MomentJS ([#3937](https://github.com/fullcalendar/fullcalendar/issues/3937))
 
 
 ## A Note on Browser Support
