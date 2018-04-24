@@ -78,7 +78,7 @@ So, when `timezoneImplementation` is set to use a plugin, here's how dates throu
 
 (Please imagine that there's a utility method on the Calendar object called `dateToString`. This serves the same purpose as the Date object's `toString` and `toUTCString` methods but will format the date in whatever timezone the calendar was declared to be in.)
 
-(Also, please imagine the `timezone` has been set to `America/Chicago`)
+(Also, please imagine the `timezone` has been set to `'America/Chicago'`)
 
 1. If the user is in month view, and clicks the rectangle for Sept 1st 2018, then regardless of what their local computer's timezone is in, the `dayClick` callback will report a Date whose `calendar.dateToString(date)` value will be `"2018-09-01T00:00:00-05:00"`. This is because -5:00 is the timezone offset for that date in the America/Chicago timezone.
 2. For received event data:
@@ -95,7 +95,7 @@ The main point of this approach is to compute the timezone offset for each event
 
 This technique will entail setting `timezoneImplementation` to `'UTC-coercion'`. It will only be available when a named timezone is provided.
 
-We could encourage developers to use `timezone: 'UTC'`, and when transmitting datetimes, express them as ISO8601 date strings with the timezone's offset omitted or set to `-00:00` ([see @lukasz-karolewski's comment](https://github.com/fullcalendar/fullcalendar/issues/2981#issue-123723991)). However, these dates aren't really in UTC, UTC is just simply the best way the browser knows how to express them. They are in a different timezone that the browser simply does not know how to compute timezone offsets for. So, expressing dates in UTC is a bit of a lie and a bit of hack. Though it's essentially what `timezoneImplementation: 'UTC-coercion'` does as well. I'd rather make this hack more explicit to the developer by calling it "coercion". I'd also like a way to retain the timezone offset information if it needs to make its way to the UI.
+We *could* encourage developers to use `timezone: 'UTC'`, and when transmitting datetimes, express them as ISO8601 date strings with the timezone's offset omitted or set to `-00:00` ([see @lukasz-karolewski's comment](https://github.com/fullcalendar/fullcalendar/issues/2981#issue-123723991)). However, these dates aren't really in UTC, UTC is just simply the best way the browser knows how to express them. They are in a different timezone that the browser simply does not know how to compute timezone offsets for. So, expressing dates in UTC is a bit of a lie and a bit of hack. Though it's essentially what `timezoneImplementation: 'UTC-coercion'` does as well. I'd rather make this hack more explicit to the developer by calling it "coercion". I'd also like a way to retain the timezone offset information if it needs to make its way to the UI.
 
 So, when `timezoneImplementation` is set to `'UTC-coercion'`, here's how dates throughout the API will behave:
 
