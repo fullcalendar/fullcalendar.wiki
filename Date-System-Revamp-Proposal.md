@@ -194,6 +194,10 @@ let calendar = new Calendar({
 })
 ```
 
+### What about date-fns?
+
+[date-fns](https://date-fns.org/) is a popular library for working with dates. But it won't go well with the new date system because it has a shortcoming: it only operates on the local timezone of each date. It's not possible to do date math on the UTC values. [Upvote this issue](https://github.com/date-fns/date-fns/issues/376) if you care.
+
 ## Other Calendar Systems
 
 Other calendar systems like [Nepali](https://github.com/fullcalendar/fullcalendar/issues/2679), [Hijri](https://github.com/fullcalendar/fullcalendar/issues/2105), and [Jalaali](https://github.com/fullcalendar/fullcalendar/issues/1813) will not be supported on the initial release of v4, but things will be architected in such a way where they can be added in later, via plugins. This will be a lot easier now that we will maintain our own internal date utils instead of relying on Moment's.
