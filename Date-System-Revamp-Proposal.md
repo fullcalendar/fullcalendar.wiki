@@ -110,7 +110,7 @@ So, when `timezoneImplementation` is set to `'UTC-coercion'`, here's how dates t
 
 When we do away with MomentJS as a dependency, we can longer accept date formatting strings. That's okay because the native Intl API offers a more international-friendly way to format dates anyway. It accepts an options object that defines which pieces of date information should end up in the date text, and FullCalendar will accept the same such objects. Example:
 
-```
+```js
 titleFormat: {
   year: 'numeric', // 2018
   month: 'long', // January
@@ -122,7 +122,7 @@ For more information see the [DateTimeFormat docs](https://developer.mozilla.org
 
 So, any place that previously accepted a formatting string will accept one of these objects. For more arbitrary programmatic text generation, they will also accept a function:
 
-```
+```js
 titleFormat: function(date) {
   return 'asdfasdfasdf';
 }
@@ -130,7 +130,7 @@ titleFormat: function(date) {
 
 However, it's understandable that developers might want to use formatting strings still. If that's the case, they can import a plugin that hooks-in this functionality. They can then start using format strings. Example:
 
-```
+```js
 import { Calendar, addPlugin } from 'fullcalendar';
 import { MomentPlugin } from 'fullcalendar-moment';
 
@@ -153,9 +153,9 @@ For the fullcalendar-moment plugin as well as other such plugins, similar hacks 
 
 ## Durations
 
-Since we will no longer use MomentJS, we can no longer expose Duration objects. But we DO plan on accepting the same type of input for a duration. A string such as `'10:00'` or an object like:
+Since we will no longer use MomentJS, we can no longer expose Duration objects. But we DO plan on accepting the same type of input for a duration. A string such as `'10:00'` or a plain object like:
 
-```
+```js
 {
   day: 5,
   hour: 5
@@ -169,7 +169,7 @@ We'll want the names of these props to be consistent with `DateTimeFormat`.
 
 If we switch to using solely native Date objects, we won't have any built-in date math utilities like we did with MomentJS. However, it will be possible to port those date objects to a library of your choice:
 
-```
+```js
 new Calendar({
   timezone: 'local', // or 'UTC'
   dayClick: function(date) {
@@ -180,9 +180,9 @@ new Calendar({
 })
 ```
 
-However, it's a bit awkward to use different constructors based on whether the calendar is in the local timezone or UTC. So, we'll make a converter util for moment and others. This will also do the work of initializing the moment to the calendar's timezone and local:
+However, it's a bit awkward to use different constructors based on whether the calendar is in the local timezone or UTC. So, we'll make a converter util for moment and others. This will also do the work of initializing the moment to the calendar's timezone and locale:
 
-```
+```js
 import { Calendar } from 'fullcalendar';
 import { dateToMoment } from 'fullcalendar-moment';
 
@@ -196,4 +196,4 @@ let calendar = new Calendar({
 
 ## Other Calendar Systems
 
-Other calendar systems like [Nepali](#2679), [Hijri](#2105), and [Jalaali](#1813) will not be supported on the initial release of v4, but the core will be architected in a way where they can be added in later, via plugins. This will be a lot easier now that we will maintain our own internal date utils instead of relying on Moment's.
+Other calendar systems like [Nepali](https://github.com/fullcalendar/fullcalendar/issues/2679), [Hijri](https://github.com/fullcalendar/fullcalendar/issues/2105), and [Jalaali](https://github.com/fullcalendar/fullcalendar/issues/1813) will not be supported on the initial release of v4, but things will be architected in such a way where they can be added in later, via plugins. This will be a lot easier now that we will maintain our own internal date utils instead of relying on Moment's.
