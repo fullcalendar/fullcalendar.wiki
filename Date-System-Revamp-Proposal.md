@@ -5,7 +5,7 @@ Goals:
 - The concept of an ambiguously-timed moment should be removed ([#2981](https://github.com/fullcalendar/fullcalendar/issues/2981))
 - Should be possible to compute timezone offset on the client-side ([#2981](https://github.com/fullcalendar/fullcalendar/issues/2981), [#3188](https://github.com/fullcalendar/fullcalendar/issues/3188))
 - When the user mutates the dates of an event, the dates should not be drastically transformed ([#2780](https://github.com/fullcalendar/fullcalendar/issues/2780))
-- A way forward to support other calendar systems that have different computations for years/months. [Nepali](https://github.com/fullcalendar/fullcalendar/issues/#2679), [Hijri](https://github.com/fullcalendar/fullcalendar/issues/#2105), [Jalaali](https://github.com/fullcalendar/fullcalendar/issues/#1813).
+- A way forward to support other calendar systems that have different computations for years/months. [Nepali](https://github.com/fullcalendar/fullcalendar/issues/2679), [Hijri](https://github.com/fullcalendar/fullcalendar/issues/2105), [Jalaali](https://github.com/fullcalendar/fullcalendar/issues/1813).
 
 Constraints:
 
