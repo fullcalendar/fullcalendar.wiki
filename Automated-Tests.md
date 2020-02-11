@@ -8,15 +8,11 @@ The test suite leverages the [Karma Test Runner][Karma]. This is the thing that 
 First, your JS/CSS files should be built (via `gulp dist` or `gulp watch`).
 Then you can run the tests from a browser (this will output a URL that you can visit):
 
-	gulp test
+	npm run test
 
 Alternatively, you can run the tests headlessly:
 
-	# runs once...
-	gulp test:single
-
-	# OR, runs continuously, watching changes..
-	gulp test:headless
+	npm run test:single
 
 Both commands will watch for any changes made to source files or test files, and then automatically rereun the tests.
 
